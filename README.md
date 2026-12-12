@@ -1,26 +1,22 @@
 # Analisis COVID-19 dan Mobilitas Masyarakat Indonesia
 
-Proyek kelompok tiga mahasiswa untuk mata kuliah Data Analysis, semester 3, Universitas Multimedia Nusantara, 2025.
-
-Proyek ini menggabungkan catatan harian COVID-19 dan data mobilitas masyarakat Indonesia pada 2020–2021. Analisisnya mengeksplorasi hubungan antara enam kategori mobilitas dan jumlah kasus baru harian, lalu membandingkan empat model regresi.
+Proyek ini m emprediksi jumlah kasus baru COVID-19 harian di Indonesia dengan menggabungkan informasi harian jumlah kasus COVID-19 dan data mobilitas masyarakat Indonesia pada 2020–2021. Analisisnya mengeksplorasi hubungan antara enam kategori mobilitas dan jumlah kasus baru harian, lalu membandingkan empat model regresi.
 
 ## Data
 
-| Sumber | Cakupan yang digunakan | Nama file |
+| Data | Informasi Data yang digunakan | Nama file |
 | --- | --- | --- |
 | [COVID-19 Indonesia Dataset — Hendratno, Kaggle](https://www.kaggle.com/datasets/hendratno/covid19-indonesia) | Catatan harian kasus, kematian, dan kesembuhan pada tingkat nasional | `covid_19_indonesia_time_series_all.csv` |
 | [Google COVID-19 Community Mobility Reports](https://www.google.com/covid19/mobility/index.html) | Perubahan mobilitas harian Indonesia terhadap nilai acuan untuk ritel dan rekreasi, toko kebutuhan pokok dan apotek, taman, stasiun transit, tempat kerja, serta kawasan hunian | `2020_ID_Region_Mobility_Report.csv`, `2021_ID_Region_Mobility_Report.csv` |
 
-Kaggle mencantumkan lisensi data kasus sebagai [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Data mobilitas tunduk pada [Persyaratan Layanan Google](https://policies.google.com/terms).
-
 ## Metodologi
 
-1. Seragamkan format tanggal, pilih observasi tingkat nasional, isi nilai mobilitas yang kosong dengan nol, dan gabungkan kedua sumber hanya untuk tanggal yang muncul di keduanya. Output notebook mencatat 670 observasi harian.
-2. Visualisasikan tren kasus baru, kematian, dan kesembuhan. Periksa pola bulanan, distribusi kasus baru, dan korelasi Pearson antara mobilitas dan kasus baru pada hari yang sama.
-3. Buat fitur jeda 1, 3, 7, dan 14 hari serta rata-rata bergerak 7 hari dari data kasus baru dan mobilitas. Tambahkan bulan, tahun, indikator PPKM sesuai rentang tanggal dalam notebook, dan mobilitas pada hari yang sama.
-4. Bagi data berdasarkan urutan baris tanpa pengacakan, dengan 536 observasi untuk pelatihan dan 134 untuk pengujian. Evaluasi empat model regresi dengan RMSE, MAE, dan R².
+1. Menyeragamkan format tanggal, pilih observasi tingkat nasional, isi nilai mobilitas yang kosong dengan nol, dan gabungkan kedua sumber hanya untuk tanggal yang muncul di keduanya. Output notebook mencatat 670 observasi harian.
+2. Memvisualisasikan tren kasus baru, kematian, dan kesembuhan. Periksa pola bulanan, distribusi kasus baru, dan korelasi Pearson antara mobilitas dan kasus baru pada hari yang sama.
+3. Membuat fitur jeda 1, 3, 7, dan 14 hari serta rata-rata bergerak 7 hari dari data kasus baru dan mobilitas. Tambahkan bulan, tahun, indikator PPKM sesuai rentang tanggal dalam notebook, dan mobilitas pada hari yang sama.
+4. Membagi data berdasarkan urutan baris tanpa pengacakan, dengan 536 observasi untuk pelatihan dan 134 untuk pengujian. Evaluasi empat model regresi dengan RMSE, MAE, dan R².
 
-## Temuan eksploratif
+## Temuan Analisis
 
 - Juli memiliki rata-rata kasus baru tertinggi dalam grafik yang mengelompokkan observasi menurut bulan kalender.
 - Korelasi mobilitas dengan kasus baru pada hari yang sama berkisar antara −0,24 dan +0,15. Mobilitas di stasiun transit memiliki korelasi terbesar secara absolut, sekitar −0,24.
